@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@theme {
+@theme inline {
   --font-sans: "Lato", system-ui, sans-serif;
   --font-serif: "Playfair Display", Georgia, serif;
 
@@ -11,7 +11,7 @@
   --color-primary: #b8962e;
   --color-primary-foreground: #ffffff;
   --color-secondary: #6b1e1e;
-  --color-secondary-foreground: #ffffff;
+  --color-secondary-foreground: #faf8f3;
   --color-accent: #2e6d4f;
   --color-accent-foreground: #ffffff;
   --color-muted: #f0ece3;
@@ -35,27 +35,6 @@ body {
   font-family: var(--font-sans);
   background-color: var(--color-background);
   color: var(--color-foreground);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* Subtle textile pattern overlay */
-body::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: repeating-linear-gradient(
-    45deg,
-    transparent,
-    transparent 10px,
-    rgba(184, 150, 46, 0.015) 10px,
-    rgba(184, 150, 46, 0.015) 20px
-  );
-  pointer-events: none;
-  z-index: 0;
 }
 
 /* Custom scrollbar */
@@ -98,6 +77,11 @@ body::before {
   50% { transform: translateY(-6px); }
 }
 
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
 .animate-fade-in-up {
   animation: fade-in-up 0.7s ease-out forwards;
 }
@@ -108,4 +92,8 @@ body::before {
 
 .animate-float {
   animation: float 3s ease-in-out infinite;
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 2s ease-in-out infinite;
 }

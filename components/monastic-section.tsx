@@ -18,7 +18,7 @@ export function MonasticSection() {
 
         {/* Cards */}
         <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="rounded-xl border-t-4 border-[#1b3a6b] bg-card p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-lg sm:p-8">
+          <div className="rounded-xl border-t-4 border-secondary bg-card p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-lg sm:p-8">
             <BookOpen className="mx-auto h-10 w-10 text-primary" />
             <h3 className="mt-4 font-serif text-xl font-semibold text-secondary">
               The Role of the Monastic Body
@@ -33,7 +33,7 @@ export function MonasticSection() {
             </p>
           </div>
 
-          <div className="rounded-xl border-t-4 border-[#1b3a6b] bg-card p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-lg sm:p-8">
+          <div className="rounded-xl border-t-4 border-secondary bg-card p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-lg sm:p-8">
             <Landmark className="mx-auto h-10 w-10 text-primary" />
             <h3 className="mt-4 font-serif text-xl font-semibold text-secondary">
               Inner Sanctum and Relics
@@ -49,7 +49,7 @@ export function MonasticSection() {
             </p>
           </div>
 
-          <div className="rounded-xl border-t-4 border-[#1b3a6b] bg-card p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-lg sm:col-span-2 sm:p-8 lg:col-span-1">
+          <div className="rounded-xl border-t-4 border-secondary bg-card p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-lg sm:col-span-2 sm:p-8 lg:col-span-1">
             <Heart className="mx-auto h-10 w-10 text-primary" />
             <h3 className="mt-4 font-serif text-xl font-semibold text-secondary">
               Dedication of Merit

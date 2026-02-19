@@ -69,10 +69,10 @@ export function Footer() {
                 href="https://www.facebook.com/share/1DNwHHXQyi/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-md border-2 border-primary px-4 py-2 text-sm text-secondary-foreground transition-all hover:bg-primary hover:text-foreground"
+                className="inline-flex items-center gap-2 rounded-md border-2 border-primary px-4 py-2 text-sm text-secondary-foreground transition-all hover:bg-primary hover:text-primary-foreground"
               >
                 <Facebook className="h-4 w-4" />
-                Facebook
+                <span>Facebook</span>
               </a>
             </div>
           </div>

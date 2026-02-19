@@ -7,7 +7,7 @@ const timelineData = [
   {
     year: "Ancient",
     title: "Prophecy of Dorje Lingpa",
-    image: "",
+    image: "/images/dorjilingpa.jpg",
     description:
       "The construction of the Buddha Dordenma fulfills an ancient prophecy from Terton Dorje Lingpa and Drubwang Lama Sonam Zangpo, foretelling that a great image of the Buddha built at the boundary of Wang and Paro (Wangpar Tsam) would avert war, disease, and bring peace to the Kingdom of Bhutan.",
     sponsors: "Prophecy and Spiritual Guidance",

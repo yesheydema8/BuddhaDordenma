@@ -1,4 +1,4 @@
-import { Flower2, TreePine } from "lucide-react"
+import Image from "next/image"
 
 export function FoundationSection() {
   return (
@@ -19,8 +19,15 @@ export function FoundationSection() {
         <div className="mt-14 grid gap-8 md:grid-cols-2">
           {/* Flower Foundation */}
           <div className="group overflow-hidden rounded-xl bg-card shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
-            <div className="flex h-48 items-center justify-center bg-primary/10">
-              <Flower2 className="h-20 w-20 text-primary transition-transform duration-500 group-hover:scale-110" />
+            <div className="relative h-56 overflow-hidden sm:h-64">
+              <Image
+                src="/images/flower-foundation.jpg"
+                alt="Sacred flower garden at Kuensel Phodrang"
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
             </div>
             <div className="p-6 sm:p-8">
               <h3 className="font-serif text-2xl font-semibold text-secondary">
@@ -54,8 +61,15 @@ export function FoundationSection() {
 
           {/* Plant Foundation */}
           <div className="group overflow-hidden rounded-xl bg-card shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
-            <div className="flex h-48 items-center justify-center bg-accent/10">
-              <TreePine className="h-20 w-20 text-accent transition-transform duration-500 group-hover:scale-110" />
+            <div className="relative h-56 overflow-hidden sm:h-64">
+              <Image
+                src="/images/plant-foundation.jpg"
+                alt="Reforestation and native trees at Kuensel Phodrang"
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
             </div>
             <div className="p-6 sm:p-8">
               <h3 className="font-serif text-2xl font-semibold text-secondary">

@@ -2,6 +2,7 @@ import { Navbar } from "@/components/navbar"
 import { HeroSection } from "@/components/hero-section"
 import { WelcomeSection } from "@/components/welcome-section"
 import { StatsSection } from "@/components/stats-section"
+import { GallerySection } from "@/components/gallery-section"
 import { RitualsSection } from "@/components/rituals-section"
 import { HistorySection } from "@/components/history-section"
 import { FounderSection } from "@/components/founder-section"
@@ -21,6 +22,7 @@ export default function Home() {
         <HeroSection />
         <WelcomeSection />
         <StatsSection />
+        <GallerySection />
         <RitualsSection />
         <HistorySection />
         <FounderSection />
