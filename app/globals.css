@@ -29,12 +29,14 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
   font-family: var(--font-sans);
   background-color: var(--color-background);
   color: var(--color-foreground);
+  overflow-x: hidden;
 }
 
 /* Custom scrollbar */
@@ -96,4 +98,9 @@ body {
 
 .animate-bounce-slow {
   animation: bounce-slow 2s ease-in-out infinite;
+}
+
+/* Scroll offset for fixed navbar */
+section[id] {
+  scroll-margin-top: 80px;
 }

@@ -5,6 +5,7 @@ import { StatsSection } from "@/components/stats-section"
 import { GallerySection } from "@/components/gallery-section"
 import { RitualsSection } from "@/components/rituals-section"
 import { HistorySection } from "@/components/history-section"
+import { LocationSection } from "@/components/location-section"
 import { FounderSection } from "@/components/founder-section"
 import { SponsorsSection } from "@/components/sponsors-section"
 import { ProjectsSection } from "@/components/projects-section"
@@ -25,6 +26,7 @@ export default function Home() {
         <GallerySection />
         <RitualsSection />
         <HistorySection />
+        <LocationSection />
         <FounderSection />
         <SponsorsSection />
         <ProjectsSection />

@@ -24,7 +24,7 @@ export function GallerySection() {
     setLightbox((i) => (i !== null ? (i + 1) % galleryImages.length : null))
 
   return (
-    <section className="bg-card px-4 py-20 sm:py-28">
+    <section id="gallery" className="bg-card px-4 py-20 sm:py-28">
       <div className="mx-auto max-w-6xl">
         <h2 className="text-center font-serif text-3xl font-bold text-primary sm:text-4xl text-balance">
           Sacred Glimpses

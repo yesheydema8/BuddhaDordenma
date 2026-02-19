@@ -25,7 +25,7 @@ const events = [
     month: "Sep",
     title: "Inauguration Anniversary Celebration",
     description:
-      "Celebrating the anniversary of the Grand Inauguration of the Buddha Dordenma statue.",
+      "Celebrating the anniversary of the Grand Inauguration of the Buddha Dordenma statue, held on September 25, 2015.",
   },
 ]
 
@@ -34,18 +34,6 @@ export function EventsSection() {
 
   const filteredEvents =
     filter === "all" ? events : events.filter((e) => e.category === filter)
-
-  const handleRSVP = (eventName: string) => {
-    alert(
-      `Thank you for your interest in ${eventName}!\n\nYour RSVP has been recorded. You will receive a confirmation email shortly.\n\nMay you have a blessed experience at this sacred event.`
-    )
-  }
-
-  const handleLivestream = () => {
-    alert(
-      `Livestream for this event will be available during the event time.\n\nPlease check back on the event date to join the livestream.`
-    )
-  }
 
   return (
     <section id="events" className="bg-background px-4 py-20 sm:py-28">
@@ -64,17 +52,17 @@ export function EventsSection() {
         {/* Filters */}
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           {[
-            { key: "all", label: "All" },
+            { key: "all", label: "All Events" },
             { key: "annual", label: "Annual Ceremonies" },
             { key: "special", label: "Special Events" },
           ].map((f) => (
             <button
               key={f.key}
               onClick={() => setFilter(f.key)}
-              className={`rounded-full border-2 px-5 py-2.5 text-sm font-semibold transition-all ${
+              className={`rounded-full px-5 py-2.5 text-sm font-semibold transition-all ${
                 filter === f.key
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-card text-foreground hover:border-primary hover:text-primary"
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "bg-card text-foreground border border-border hover:border-primary/40"
               }`}
             >
               {f.label}
@@ -83,40 +71,34 @@ export function EventsSection() {
         </div>
 
         {/* Event Cards */}
-        <div className="mt-10 flex flex-col gap-6">
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filteredEvents.map((event) => (
             <div
               key={event.title}
-              className="flex flex-col overflow-hidden rounded-xl bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:flex-row"
+              className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:border-primary/30 hover:shadow-lg"
             >
-              <div className="flex flex-row items-center gap-2 bg-primary px-6 py-4 text-center text-primary-foreground sm:w-32 sm:flex-col sm:justify-center sm:gap-1 sm:py-6">
-                <span className="text-2xl font-bold sm:text-3xl">
+              {/* Date banner */}
+              <div className="flex items-center gap-3 bg-secondary px-5 py-4">
+                <span className="font-serif text-2xl font-bold text-primary">
                   {event.day}
                 </span>
-                <span className="text-sm font-semibold uppercase tracking-wider">
+                <span className="text-sm font-semibold uppercase tracking-wider text-secondary-foreground/80">
                   {event.month}
                 </span>
               </div>
-              <div className="flex flex-1 flex-col justify-center p-5 sm:p-6">
-                <h3 className="font-serif text-lg font-semibold text-foreground sm:text-xl">
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <h3 className="font-serif text-lg font-semibold text-foreground">
                   {event.title}
                 </h3>
-                <p className="mt-2 text-base text-muted-foreground">
+                <p className="mt-3 flex-1 text-base leading-relaxed text-muted-foreground">
                   {event.description}
                 </p>
-                <div className="mt-4 flex gap-3">
-                  <button
-                    onClick={() => handleRSVP(event.title)}
-                    className="rounded-md bg-primary px-4 py-2 text-sm font-semibold uppercase tracking-wider text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-md"
-                  >
-                    RSVP
-                  </button>
-                  <button
-                    onClick={handleLivestream}
-                    className="rounded-md bg-secondary px-4 py-2 text-sm font-semibold uppercase tracking-wider text-secondary-foreground transition-all hover:-translate-y-0.5 hover:shadow-md"
-                  >
-                    Livestream
-                  </button>
+                <div className="mt-4">
+                  <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium capitalize text-muted-foreground">
+                    {event.category === "annual"
+                      ? "Annual Ceremony"
+                      : "Special Event"}
+                  </span>
                 </div>
               </div>
             </div>

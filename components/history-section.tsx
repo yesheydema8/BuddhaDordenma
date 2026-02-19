@@ -29,7 +29,7 @@ const timelineData = [
     title: "Royal Approval & Groundbreaking",
     image: "",
     description:
-      "Following the command of His Holiness the 70th Je Khenpo, Truelku Jigme Choeda, and a royal decree from His Majesty the Fourth Druk Gyalpo, the project received final approval. The groundbreaking ceremony was held on the 8th day of the 10th lunar month, marked by a rainbow encircling the sun—an auspicious sign.",
+      "Following the command of His Holiness the 70th Je Khenpo, Truelku Jigme Choeda, and a royal decree from His Majesty the Fourth Druk Gyalpo, the project received final approval. The groundbreaking ceremony was held on the 8th day of the 10th lunar month, marked by a rainbow encircling the sun\u2014an auspicious sign.",
     sponsors: "Royal Patronage, Spiritual Leadership, Bhutanese Government",
     quote:
       '"This vision is not just for Bhutan, but for the world." - Lam Tshering Wangdi',
@@ -67,6 +67,7 @@ const timelineData = [
 
 interface ModalData {
   title: string
+  year: string
   image: string
   description: string
   sponsors: string
@@ -78,7 +79,7 @@ export function HistorySection() {
 
   return (
     <section id="history" className="bg-background px-4 py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-5xl">
         <h2 className="text-center font-serif text-3xl font-bold text-primary sm:text-4xl text-balance">
           History & Prophecy
         </h2>
@@ -91,68 +92,139 @@ export function HistorySection() {
           unwavering faith.
         </p>
 
-        {/* Horizontal Timeline */}
-        <div className="mt-16 overflow-x-auto pb-4">
-          <div className="flex min-w-max items-center gap-0 px-4">
-            {timelineData.map((item, index) => (
-              <div key={item.year} className="flex items-center">
-                <button
-                  onClick={() =>
-                    setModal({
-                      title: item.title,
-                      image: item.image,
-                      description: item.description,
-                      sponsors: item.sponsors,
-                      quote: item.quote,
-                    })
-                  }
-                  className="group flex w-40 flex-col items-center text-center"
-                >
-                  <div className="animate-float flex h-14 w-14 items-center justify-center rounded-full border-3 border-primary bg-card shadow-md transition-transform group-hover:scale-110">
-                    <Image
-                      src="/images/cartoon.png"
-                      alt="Buddha icon"
-                      width={32}
-                      height={32}
-                      className="object-contain"
-                    />
-                  </div>
-                  <p className="mt-3 text-sm font-bold text-primary">
-                    {item.year}
-                  </p>
-                  <p className="mt-1 text-xs font-semibold text-foreground">
-                    {item.title}
-                  </p>
-                </button>
-                {index < timelineData.length - 1 && (
-                  <div className="mx-1 h-0.5 w-12 bg-primary/40" />
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
+        {/* Vertical Timeline */}
+        <div className="relative mt-16">
+          {/* Center line */}
+          <div className="absolute left-6 top-0 hidden h-full w-px bg-border md:left-1/2 md:block" />
+          <div className="absolute left-6 top-0 block h-full w-px bg-border md:hidden" />
 
-        {/* Map Section */}
-        <div className="mt-16">
-          <h3 className="font-serif text-2xl font-semibold text-foreground">
-            Location & Surroundings
-          </h3>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Buddha Dordenma is located in Thimphu, overlooking the city from the
-            mountains. It is situated at the boundary of Wang and Paro, precisely
-            as foretold in the sacred prophecies.
-          </p>
-          <div className="mt-8 overflow-hidden rounded-xl shadow-lg">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7080.874682882091!2d89.6351033106305!3d27.455640787010683!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39e1950006ac37c5%3A0x8276dcb89ec38d33!2sBuddha%20Point!5e0!3m2!1sen!2sus!4v1768121692312!5m2!1sen!2sus"
-              width="100%"
-              height="400"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Buddha Dordenma location on Google Maps"
-            />
+          <div className="flex flex-col gap-12">
+            {timelineData.map((item, index) => {
+              const isEven = index % 2 === 0
+              return (
+                <div
+                  key={item.year}
+                  className="relative flex items-start gap-6 md:gap-0"
+                >
+                  {/* Mobile: dot on left */}
+                  <div className="relative z-10 flex-shrink-0 md:hidden">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-primary bg-card shadow-md">
+                      <span className="text-xs font-bold text-primary">
+                        {item.year.replace("~", "")}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Desktop layout */}
+                  <div className="hidden w-full md:flex">
+                    {/* Left column */}
+                    <div
+                      className={`flex w-1/2 ${isEven ? "justify-end pr-10" : "justify-end pr-10"}`}
+                    >
+                      {isEven ? (
+                        <button
+                          onClick={() =>
+                            setModal({
+                              title: item.title,
+                              year: item.year,
+                              image: item.image,
+                              description: item.description,
+                              sponsors: item.sponsors,
+                              quote: item.quote,
+                            })
+                          }
+                          className="group w-full max-w-md rounded-xl border border-border bg-card p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg"
+                        >
+                          <p className="text-sm font-bold text-primary">
+                            {item.year}
+                          </p>
+                          <h3 className="mt-1 font-serif text-lg font-semibold text-foreground">
+                            {item.title}
+                          </h3>
+                          <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">
+                            {item.description}
+                          </p>
+                          <span className="mt-3 inline-block text-xs font-semibold text-primary">
+                            Read more
+                          </span>
+                        </button>
+                      ) : (
+                        <div />
+                      )}
+                    </div>
+
+                    {/* Center dot */}
+                    <div className="relative z-10 flex flex-shrink-0 items-start justify-center">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-primary bg-card shadow-md">
+                        <div className="h-3 w-3 rounded-full bg-primary" />
+                      </div>
+                    </div>
+
+                    {/* Right column */}
+                    <div className="flex w-1/2 pl-10">
+                      {!isEven ? (
+                        <button
+                          onClick={() =>
+                            setModal({
+                              title: item.title,
+                              year: item.year,
+                              image: item.image,
+                              description: item.description,
+                              sponsors: item.sponsors,
+                              quote: item.quote,
+                            })
+                          }
+                          className="group w-full max-w-md rounded-xl border border-border bg-card p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg"
+                        >
+                          <p className="text-sm font-bold text-primary">
+                            {item.year}
+                          </p>
+                          <h3 className="mt-1 font-serif text-lg font-semibold text-foreground">
+                            {item.title}
+                          </h3>
+                          <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">
+                            {item.description}
+                          </p>
+                          <span className="mt-3 inline-block text-xs font-semibold text-primary">
+                            Read more
+                          </span>
+                        </button>
+                      ) : (
+                        <div />
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Mobile card */}
+                  <button
+                    onClick={() =>
+                      setModal({
+                        title: item.title,
+                        year: item.year,
+                        image: item.image,
+                        description: item.description,
+                        sponsors: item.sponsors,
+                        quote: item.quote,
+                      })
+                    }
+                    className="flex-1 rounded-xl border border-border bg-card p-5 text-left shadow-sm transition-all hover:shadow-md md:hidden"
+                  >
+                    <p className="text-sm font-bold text-primary">
+                      {item.year}
+                    </p>
+                    <h3 className="mt-1 font-serif text-base font-semibold text-foreground">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">
+                      {item.description}
+                    </p>
+                    <span className="mt-2 inline-block text-xs font-semibold text-primary">
+                      Read more
+                    </span>
+                  </button>
+                </div>
+              )
+            })}
           </div>
         </div>
       </div>
@@ -166,21 +238,22 @@ export function HistorySection() {
           aria-modal="true"
         >
           <div
-            className="animate-fade-in-up max-h-[80vh] w-full max-w-xl overflow-y-auto rounded-xl bg-card p-6 shadow-2xl sm:p-8"
+            className="animate-fade-in-up relative max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-xl bg-card p-6 shadow-2xl sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={() => setModal(null)}
-              className="float-right text-2xl text-muted-foreground hover:text-secondary"
+              className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               aria-label="Close"
             >
               {"\u00d7"}
             </button>
-            <h3 className="font-serif text-xl font-bold text-foreground">
+            <p className="text-sm font-bold text-primary">{modal.year}</p>
+            <h3 className="mt-1 font-serif text-xl font-bold text-foreground sm:text-2xl">
               {modal.title}
             </h3>
             {modal.image && (
-              <div className="relative mt-4 aspect-video w-full overflow-hidden rounded-lg">
+              <div className="relative mt-5 aspect-video w-full overflow-hidden rounded-lg">
                 <Image
                   src={modal.image}
                   alt={modal.title}
@@ -190,18 +263,18 @@ export function HistorySection() {
                 />
               </div>
             )}
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+            <p className="mt-5 text-base leading-relaxed text-muted-foreground">
               {modal.description}
             </p>
-            <div className="mt-4 rounded-lg bg-muted p-4">
-              <h4 className="text-sm font-bold text-foreground">
+            <div className="mt-5 rounded-lg bg-muted p-4">
+              <p className="text-xs font-bold uppercase tracking-wider text-foreground">
                 Key Sponsors
-              </h4>
+              </p>
               <p className="mt-1 text-sm text-muted-foreground">
                 {modal.sponsors}
               </p>
             </div>
-            <blockquote className="mt-4 border-l-4 border-primary pl-4 text-base italic text-muted-foreground">
+            <blockquote className="mt-5 border-l-4 border-primary pl-4 text-base italic text-muted-foreground">
               {modal.quote}
             </blockquote>
           </div>

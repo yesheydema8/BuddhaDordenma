@@ -1,5 +1,3 @@
-import { BookOpen, Landmark, Heart } from "lucide-react"
-
 export function MonasticSection() {
   return (
     <section id="monastic" className="bg-background px-4 py-20 sm:py-28">
@@ -16,53 +14,39 @@ export function MonasticSection() {
           the Je Khenpo and the spiritual leadership of Thrizin Rinpoche.
         </p>
 
-        {/* Cards */}
-        <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="rounded-xl border-t-4 border-secondary bg-card p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-lg sm:p-8">
-            <BookOpen className="mx-auto h-10 w-10 text-primary" />
-            <h3 className="mt-4 font-serif text-xl font-semibold text-secondary">
-              The Role of the Monastic Body
-            </h3>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              The Monastic Body, or Zhung Dratshang, plays a crucial role in the
-              daily rituals, annual ceremonies, and the preservation of the
-              sacred site. The land for Kuensel Phodrang, 140 acres in total,
-              was allotted to remain in the name of the monastic community for
-              as long as it endures, ensuring the perpetual flourishing of the
-              Buddha{"'"}s teachings.
-            </p>
-          </div>
-
-          <div className="rounded-xl border-t-4 border-secondary bg-card p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-lg sm:p-8">
-            <Landmark className="mx-auto h-10 w-10 text-primary" />
-            <h3 className="mt-4 font-serif text-xl font-semibold text-secondary">
-              Inner Sanctum and Relics
-            </h3>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              The statue{"'"}s throne and lotus seat contain five stories of
-              temple rooms, including the Kunrig Lhakhang and the Medicine
-              Buddha Temple. These temples house a total of 125,000 golden
-              Buddha statues, along with sacred relics, statues of the Eight
-              Great Bodhisattvas, and the complete Kangyur and Tengyur
-              scriptures, serving as an unsurpassed foundation for the
-              well-being of the Dharma and sentient beings.
-            </p>
-          </div>
-
-          <div className="rounded-xl border-t-4 border-secondary bg-card p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-lg sm:col-span-2 sm:p-8 lg:col-span-1">
-            <Heart className="mx-auto h-10 w-10 text-primary" />
-            <h3 className="mt-4 font-serif text-xl font-semibold text-secondary">
-              Dedication of Merit
-            </h3>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              The entire project is a grand dedication of merit to the
-              enlightenment of all sentient beings, and a humble attempt to
-              repay the boundless kindness of the successive Druk Gyalpos. The
-              merit is dedicated to the long life of the Royal Family, the
-              flourishing of the dual system of Dharma and governance, and the
-              pacification of all obstacles in Bhutan and the world.
-            </p>
-          </div>
+        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            {
+              number: "01",
+              title: "The Role of the Monastic Body",
+              text: "The Monastic Body, or Zhung Dratshang, plays a crucial role in the daily rituals, annual ceremonies, and the preservation of the sacred site. The land for Kuensel Phodrang, 140 acres in total, was allotted to remain in the name of the monastic community for as long as it endures, ensuring the perpetual flourishing of the Buddha's teachings.",
+            },
+            {
+              number: "02",
+              title: "Inner Sanctum and Relics",
+              text: "The statue's throne and lotus seat contain five stories of temple rooms, including the Kunrig Lhakhang and the Medicine Buddha Temple. These temples house a total of 125,000 golden Buddha statues, along with sacred relics, statues of the Eight Great Bodhisattvas, and the complete Kangyur and Tengyur scriptures.",
+            },
+            {
+              number: "03",
+              title: "Dedication of Merit",
+              text: "The entire project is a grand dedication of merit to the enlightenment of all sentient beings, and a humble attempt to repay the boundless kindness of the successive Druk Gyalpos. The merit is dedicated to the long life of the Royal Family, the flourishing of the dual system of Dharma and governance, and the pacification of all obstacles.",
+            },
+          ].map((card) => (
+            <div
+              key={card.number}
+              className="group flex flex-col rounded-xl border border-border bg-card p-6 transition-all duration-300 hover:border-primary/30 hover:shadow-lg sm:p-8"
+            >
+              <span className="font-serif text-3xl font-bold text-primary/30">
+                {card.number}
+              </span>
+              <h3 className="mt-3 font-serif text-xl font-semibold text-foreground">
+                {card.title}
+              </h3>
+              <p className="mt-4 flex-1 text-base leading-relaxed text-muted-foreground">
+                {card.text}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
